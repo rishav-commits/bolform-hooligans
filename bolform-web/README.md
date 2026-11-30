@@ -140,7 +140,7 @@ Open `http://localhost:3000` in Chrome or Edge.
 
 ## Demo Flow
 
-1. On the **Transcript** screen, type or dictate via Wispr Flow, toggle **Built-in STT** ON (uses browser Web Speech API), or click a quick sample transcript.
+1. On the **Transcript** screen, type or dictate via **Wispr Flow** or toggle **Built-in STT** ON (uses browser Web Speech API), or click a quick sample transcript.
 2. Click **Extract & Review** to inspect extracted fields, self-corrections, source-sentence backtracking, and confirm any medicine items.
 3. Optionally use **Read Back (Hindi/English)** for TTS verification.
 4. Select target forms (**HMIS Maternal Health**, **PM-Poshan Nutrition**, **ODK Collect Household Visit**) and click **Confirm & Fill All** to watch the embedded portals fill and verify in real time.
