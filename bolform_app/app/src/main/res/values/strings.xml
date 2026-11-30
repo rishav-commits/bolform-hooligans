@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">BolForm</string>
+    <string name="accessibility_service_description">BolForm Automated Form Filling Service for ODK Collect and health forms.</string>
+    <string name="transcript_hint">Tap here to dictate in Hindi/Hinglish via Wispr Flow or type manually...</string>
+</resources>
