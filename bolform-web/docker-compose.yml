@@ -1,0 +1,13 @@
+services:
+  bolform:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0

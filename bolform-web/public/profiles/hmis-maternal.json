@@ -1,0 +1,24 @@
+{
+  "profileId": "hmis-maternal",
+  "formUrl": "/forms/hmis/",
+  "formTitle": "HMIS Maternal Health",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "pageIdentifier": "hmis-single",
+      "advanceButtonSelector": null,
+      "fields": [
+        { "fieldId": "patientName", "canonicalKey": "patientName", "label": "Patient Name / रोगी का नाम", "widgetType": "TEXT", "selector": "#patientName", "required": true, "maxLength": 200 },
+        { "fieldId": "ageYears", "canonicalKey": "ageYears", "label": "Age (Years) / उम्र", "widgetType": "NUMBER", "selector": "#ageYears", "required": false },
+        { "fieldId": "gender", "canonicalKey": "gender", "label": "Gender / लिंग", "widgetType": "DROPDOWN", "selector": "#gender", "options": ["Female", "Male", "Other"] },
+        { "fieldId": "visitDate", "canonicalKey": "visitDate", "label": "Visit Date / जांच तिथि", "widgetType": "DATE", "selector": "#visitDate" },
+        { "fieldId": "bpSystolic", "canonicalKey": "bpSystolic", "label": "BP Systolic (mmHg)", "widgetType": "NUMBER", "selector": "#bpSystolic" },
+        { "fieldId": "bpDiastolic", "canonicalKey": "bpDiastolic", "label": "BP Diastolic (mmHg)", "widgetType": "NUMBER", "selector": "#bpDiastolic" },
+        { "fieldId": "tempF", "canonicalKey": "tempF", "label": "Temperature (°F)", "widgetType": "NUMBER", "selector": "#tempF" },
+        { "fieldId": "address", "canonicalKey": "address", "label": "Address / पता", "widgetType": "TEXT", "selector": "#address" },
+        { "fieldId": "symptoms", "canonicalKey": "symptoms", "label": "Symptoms / लक्षण", "widgetType": "TEXTAREA", "selector": "#symptoms", "transform": "joinComma" },
+        { "fieldId": "medicines", "canonicalKey": "medicines", "label": "Medicines Prescribed / दवाई", "widgetType": "TEXTAREA", "selector": "#medicines", "transform": "joinComma" }
+      ]
+    }
+  ]
+}

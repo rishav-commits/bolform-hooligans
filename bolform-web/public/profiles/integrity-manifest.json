@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "hmis-maternal": "sha256-f87a4e7e3a59087304d6773f68e9fd4750624c50126c3d1e7503b0e7ddfaa891",
+    "odk-household-visit": "sha256-071d104acc46d29504b94cf9c4f8f5b813402cee602adb5e12fee0dcb84d273c",
+    "pm-poshan-nutrition": "sha256-b7b49e97fe785ff65016d499fd6c92791b598be1e9dc825a59f263557230ec45"
+  }
+}

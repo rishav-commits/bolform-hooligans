@@ -1,0 +1,7 @@
+.odk-header {
+  background: linear-gradient(90deg, #15803d 0%, #16a34a 100%);
+}
+
+.odk-progress-bar {
+  transition: width 0.25s ease;
+}

@@ -1,0 +1,423 @@
+{
+  "description": "Clean phrasing templates and field-boundary stop-words/noise-tokens list to prevent greedy extraction bleed across adjacent fields (e.g. 'Rohit Sharma Gender', 'ID', 'hai').",
+  "globalNoiseAndStopWords": {
+    "purpose": "Words/labels that act as field boundaries or filler tokens and must NEVER be captured inside extracted field values (especially patientName, householdId, address, symptoms, medicines).",
+    "fieldBoundaryKeywords": [
+      "patient",
+      "patient name",
+      "rogi",
+      "mareez",
+      "naam",
+      "name",
+      "age",
+      "umar",
+      "umra",
+      "saal",
+      "years",
+      "old",
+      "gender",
+      "ling",
+      "sex",
+      "male",
+      "female",
+      "other",
+      "purush",
+      "mahila",
+      "ladka",
+      "ladki",
+      "aurat",
+      "aadmi",
+      "bp",
+      "blood pressure",
+      "systolic",
+      "diastolic",
+      "upar wala",
+      "neeche wala",
+      "temperature",
+      "temp",
+      "bukhar",
+      "taapmaan",
+      "fever",
+      "degree",
+      "visit date",
+      "date",
+      "tareekh",
+      "aaj",
+      "kal",
+      "parso",
+      "symptoms",
+      "lakshan",
+      "shikayat",
+      "bimari",
+      "medicines",
+      "medicine",
+      "dawai",
+      "dawa",
+      "goli",
+      "tablet",
+      "mg",
+      "household id",
+      "household",
+      "hh id",
+      "parivar id",
+      "family id",
+      "id",
+      "address",
+      "pata",
+      "ghar ka pata",
+      "gaon",
+      "gaav",
+      "ward",
+      "sector",
+      "follow up",
+      "follow-up",
+      "followup",
+      "agli visit",
+      "agli tareekh"
+    ],
+    "fillerWordsToStrip": [
+      "hai",
+      "hain",
+      "ho",
+      "tha",
+      "thi",
+      "the",
+      "ka",
+      "ki",
+      "ke",
+      "ko",
+      "se",
+      "mein",
+      "pe",
+      "par",
+      "is",
+      "are",
+      "was",
+      "were",
+      "of",
+      "for",
+      "to",
+      "in",
+      "at",
+      "on",
+      "and",
+      "aur",
+      "ya",
+      "likho",
+      "daal do",
+      "diya",
+      "di",
+      "aaya",
+      "check kiya"
+    ]
+  },
+  "fields": {
+    "patientName": {
+      "label": "Patient Name / रोगी का नाम",
+      "dataType": "string",
+      "placeholder": "{name}",
+      "omitFromValue": [
+        "gender",
+        "age",
+        "umar",
+        "bp",
+        "temperature",
+        "hai",
+        "ka",
+        "ki",
+        "patient",
+        "naam",
+        "name"
+      ],
+      "phrasingTemplates": [
+        "patient {name}",
+        "patient: {name}",
+        "patient ka naam {name}",
+        "rogi ka naam {name}",
+        "naam {name}",
+        "patient name is {name}",
+        "mareez ka naam {name}",
+        "naam likho {name}",
+        "ye case {name} ka hai",
+        "entry karni hai {name} ki"
+      ]
+    },
+    "age": {
+      "label": "Age (Years) / उम्र",
+      "dataType": "number",
+      "placeholder": "{age}",
+      "omitFromValue": [
+        "age",
+        "umar",
+        "umra",
+        "saal",
+        "years",
+        "old",
+        "hai"
+      ],
+      "phrasingTemplates": [
+        "age {age}",
+        "age: {age}",
+        "age {age} years",
+        "umar {age} saal",
+        "umra {age}",
+        "age is {age}",
+        "{age} saal ki umar",
+        "{age} years old",
+        "umar likho {age}"
+      ]
+    },
+    "gender": {
+      "label": "Gender / लिंग",
+      "dataType": "enum (Male | Female | Other)",
+      "placeholder": "{gender}",
+      "omitFromValue": [
+        "gender",
+        "ling",
+        "sex",
+        "hai"
+      ],
+      "phrasingTemplates": [
+        "{gender}",
+        "gender: {gender}",
+        "gender {gender}",
+        "gender is {gender}",
+        "ling {gender}",
+        "sex {gender}",
+        "gender likho {gender}"
+      ]
+    },
+    "bpSystolic": {
+      "label": "BP Systolic (mmHg)",
+      "dataType": "number",
+      "placeholder": "{systolic}",
+      "omitFromValue": [
+        "bp",
+        "blood pressure",
+        "systolic",
+        "upar wala",
+        "hai",
+        "by",
+        "/"
+      ],
+      "phrasingTemplates": [
+        "BP {systolic}/{diastolic}",
+        "BP: {systolic}/{diastolic}",
+        "BP {systolic} by {diastolic}",
+        "blood pressure {systolic}/{diastolic}",
+        "BP systolic {systolic}",
+        "upar wala BP {systolic}",
+        "systolic BP {systolic}",
+        "BP upar ka {systolic}",
+        "systolic reading {systolic}"
+      ]
+    },
+    "bpDiastolic": {
+      "label": "BP Diastolic (mmHg)",
+      "dataType": "number",
+      "placeholder": "{diastolic}",
+      "omitFromValue": [
+        "bp",
+        "blood pressure",
+        "diastolic",
+        "neeche wala",
+        "hai",
+        "by",
+        "/"
+      ],
+      "phrasingTemplates": [
+        "BP {systolic}/{diastolic}",
+        "BP: {systolic}/{diastolic}",
+        "BP {systolic} by {diastolic}",
+        "BP diastolic {diastolic}",
+        "neeche wala BP {diastolic}",
+        "diastolic BP {diastolic}",
+        "BP neeche ka {diastolic}",
+        "diastolic reading {diastolic}",
+        "blood pressure {systolic} upon {diastolic}"
+      ]
+    },
+    "temperature": {
+      "label": "Temperature (°F)",
+      "dataType": "number",
+      "placeholder": "{temp}",
+      "omitFromValue": [
+        "temperature",
+        "temp",
+        "bukhar",
+        "taapmaan",
+        "fever",
+        "degree",
+        "fahrenheit",
+        "hai"
+      ],
+      "phrasingTemplates": [
+        "temperature {temp}",
+        "temperature: {temp}",
+        "temp {temp}",
+        "bukhar {temp} degree",
+        "taapmaan {temp} fahrenheit",
+        "body temperature {temp}",
+        "fever {temp}"
+      ]
+    },
+    "visitDate": {
+      "label": "Visit Date (ISO)",
+      "dataType": "date (YYYY-MM-DD)",
+      "placeholder": "{visit_date}",
+      "omitFromValue": [
+        "visit date",
+        "date",
+        "tareekh",
+        "visit",
+        "ki",
+        "is",
+        "hai"
+      ],
+      "phrasingTemplates": [
+        "aaj ki date",
+        "visit date today",
+        "aaj visit kiya",
+        "visit date {visit_date}",
+        "visit date: {visit_date}",
+        "tareekh {visit_date}",
+        "kal visit kiya",
+        "date of visit {visit_date}",
+        "visit date is {visit_date}"
+      ]
+    },
+    "symptoms": {
+      "label": "Symptoms / लक्षण (comma-separated)",
+      "dataType": "array<string>",
+      "placeholder": "{symptom_1}, {symptom_2}",
+      "omitFromValue": [
+        "symptoms",
+        "lakshan",
+        "shikayat",
+        "bimari",
+        "hai",
+        "hain",
+        "aur",
+        "and",
+        "ko"
+      ],
+      "phrasingTemplates": [
+        "{symptom_1}, {symptom_2}",
+        "symptoms: {symptom_1}, {symptom_2}",
+        "symptoms {symptom_1} aur {symptom_2}",
+        "lakshan {symptom_1}, {symptom_2}",
+        "patient ko {symptom_1}, {symptom_2} hai",
+        "symptoms are {symptom_1}, {symptom_2}",
+        "{symptom_1} aur {symptom_2} ki shikayat",
+        "lakshan likho {symptom_1}, {symptom_2}",
+        "complaining of {symptom_1} and {symptom_2}"
+      ]
+    },
+    "medicines": {
+      "label": "Medicines / दवाई (comma-separated)",
+      "dataType": "array<string>",
+      "placeholder": "{medicine_1}, {medicine_2}",
+      "omitFromValue": [
+        "medicines",
+        "medicine",
+        "dawai",
+        "dawa",
+        "goli",
+        "diya",
+        "di",
+        "hai",
+        "likho",
+        "prescribed",
+        "given"
+      ],
+      "phrasingTemplates": [
+        "{medicine_1} diya",
+        "dawai {medicine_1}",
+        "medicines: {medicine_1}, {medicine_2}",
+        "dawa likho {medicine_1}",
+        "{medicine_1} aur {medicine_2} di",
+        "goli {medicine_1} aur {medicine_2}",
+        "prescribed {medicine_1}",
+        "medicines given: {medicine_1}"
+      ]
+    },
+    "householdId": {
+      "label": "Household ID",
+      "dataType": "string",
+      "placeholder": "{household_id}",
+      "omitFromValue": [
+        "household id",
+        "household",
+        "id",
+        "number",
+        "parivar",
+        "family",
+        "sankhya",
+        "hai",
+        "ka",
+        "ki"
+      ],
+      "phrasingTemplates": [
+        "household ID {household_id}",
+        "household ID: {household_id}",
+        "ghar ka ID {household_id}",
+        "household number {household_id}",
+        "parivar ID {household_id}",
+        "family ID {household_id}",
+        "parivar sankhya {household_id}",
+        "HH ID {household_id}"
+      ]
+    },
+    "address": {
+      "label": "Address / पता",
+      "dataType": "string",
+      "placeholder": "{address}",
+      "omitFromValue": [
+        "address",
+        "pata",
+        "ghar ka pata",
+        "ghar ka address",
+        "hai",
+        "is",
+        "likho",
+        "mein"
+      ],
+      "phrasingTemplates": [
+        "ghar ka pata {address}",
+        "address {address}",
+        "address: {address}",
+        "pata {address}",
+        "ghar ka address {address}",
+        "rehte hain {address} mein",
+        "address is {address}",
+        "pata likho {address}",
+        "house address {address}"
+      ]
+    },
+    "followUpDate": {
+      "label": "Follow-up Date",
+      "dataType": "date (YYYY-MM-DD)",
+      "placeholder": "{followup_date}",
+      "omitFromValue": [
+        "follow up date",
+        "follow-up date",
+        "followup",
+        "agli visit",
+        "agli tareekh",
+        "date",
+        "hai",
+        "ko"
+      ],
+      "phrasingTemplates": [
+        "follow up date {followup_date}",
+        "follow-up date: {followup_date}",
+        "agli visit {followup_date}",
+        "agle hafte bulaya",
+        "{days} din baad dikhana",
+        "next visit date is {followup_date}",
+        "follow up after {days} days",
+        "agli tareekh {followup_date}"
+      ]
+    }
+  }
+}

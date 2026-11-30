@@ -1,0 +1,14 @@
+{
+  "name": "bolform-web",
+  "version": "2.0.0",
+  "description": "BolForm: Voice-driven multi-tab health form filler — hardened",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/pipeline.test.mjs tests/test_phrasing_templates.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

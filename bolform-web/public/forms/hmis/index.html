@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMIS — Maternal Health Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2/dist/tailwind.min.css" />
+  <link rel="stylesheet" href="/forms/hmis/hmis.css" />
+</head>
+<body class="bg-blue-50 min-h-screen text-gray-900">
+  <header class="hmis-header text-white p-4 shadow">
+    <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="text-xs uppercase tracking-wider opacity-80">Ministry of Health &amp; Family Welfare</div>
+        <h1 class="text-lg font-bold">Health Management Information System — Maternal Health</h1>
+      </div>
+      <span id="hmac-status" class="text-xs px-2.5 py-1 rounded bg-white text-blue-900 font-semibold">Standalone</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto p-4 sm:p-6">
+    <div id="hmis-success" class="hidden mb-4 bg-green-100 border border-green-400 text-green-900 rounded-lg p-4 font-semibold">
+      ✅ HMIS Maternal Health Record submitted successfully!
+    </div>
+
+    <form id="hmis-form" class="bg-white rounded-lg shadow p-6 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="patientName" class="block text-sm font-semibold text-gray-700 mb-1">Patient Name / रोगी का नाम *</label>
+          <input id="patientName" name="patientName" type="text" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="ageYears" class="block text-sm font-semibold text-gray-700 mb-1">Age (Years) / उम्र</label>
+          <input id="ageYears" name="ageYears" type="number" min="0" max="120" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="gender" class="block text-sm font-semibold text-gray-700 mb-1">Gender / लिंग</label>
+          <select id="gender" name="gender" class="w-full border border-gray-300 rounded px-3 py-2 text-sm">
+            <option value="">-- Select --</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="visitDate" class="block text-sm font-semibold text-gray-700 mb-1">Visit Date / जांच तिथि</label>
+          <input id="visitDate" name="visitDate" type="date" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="bpSystolic" class="block text-sm font-semibold text-gray-700 mb-1">BP Systolic (mmHg)</label>
+          <input id="bpSystolic" name="bpSystolic" type="number" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="bpDiastolic" class="block text-sm font-semibold text-gray-700 mb-1">BP Diastolic (mmHg)</label>
+          <input id="bpDiastolic" name="bpDiastolic" type="number" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="tempF" class="block text-sm font-semibold text-gray-700 mb-1">Temperature (°F) / तापमान</label>
+          <input id="tempF" name="tempF" type="number" step="0.1" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="address" class="block text-sm font-semibold text-gray-700 mb-1">Address / पता</label>
+          <input id="address" name="address" type="text" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div>
+        <label for="symptoms" class="block text-sm font-semibold text-gray-700 mb-1">Symptoms / लक्षण</label>
+        <textarea id="symptoms" name="symptoms" rows="2" class="w-full border border-gray-300 rounded px-3 py-2 text-sm"></textarea>
+      </div>
+
+      <div>
+        <label for="medicines" class="block text-sm font-semibold text-gray-700 mb-1">Medicines Prescribed / दवाई</label>
+        <textarea id="medicines" name="medicines" rows="2" class="w-full border border-gray-300 rounded px-3 py-2 text-sm"></textarea>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-gray-200">
+        <span id="state-sync-badge" class="text-xs text-gray-500">Reactive state: 0 fields updated</span>
+        <button type="submit" class="px-6 py-2 rounded bg-blue-700 text-white font-semibold hover:bg-blue-800">
+          Submit HMIS Record
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="/forms/hmis/hmis.js"></script>
+</body>
+</html>

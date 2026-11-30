@@ -1,0 +1,72 @@
+{
+  "profileId": "odk-household-visit",
+  "formUrl": "/forms/odk/",
+  "formTitle": "ODK Collect Household Visit (8 Cards)",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "pageIdentifier": "card-0",
+      "advanceButtonSelector": "section[data-card='0'] .odk-next-btn",
+      "fields": [
+        { "fieldId": "patientName", "canonicalKey": "patientName", "label": "1. Patient Full Name / मरीज़ का नाम", "widgetType": "TEXT", "selector": "#odk-name", "required": true }
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "pageIdentifier": "card-1",
+      "advanceButtonSelector": "section[data-card='1'] .odk-next-btn",
+      "fields": [
+        { "fieldId": "ageYears", "canonicalKey": "ageYears", "label": "2. Age (Years) / उम्र", "widgetType": "NUMBER", "selector": "#odk-age" }
+      ]
+    },
+    {
+      "pageIndex": 2,
+      "pageIdentifier": "card-2",
+      "advanceButtonSelector": "section[data-card='2'] .odk-next-btn",
+      "fields": [
+        { "fieldId": "gender", "canonicalKey": "gender", "label": "3. Gender / लिंग", "widgetType": "DROPDOWN", "selector": "#odk-gender", "options": ["Female", "Male", "Other"] }
+      ]
+    },
+    {
+      "pageIndex": 3,
+      "pageIdentifier": "card-3",
+      "advanceButtonSelector": "section[data-card='3'] .odk-next-btn",
+      "fields": [
+        { "fieldId": "bpSystolic", "canonicalKey": "bpSystolic", "label": "Systolic", "widgetType": "NUMBER", "selector": "#odk-sys" },
+        { "fieldId": "bpDiastolic", "canonicalKey": "bpDiastolic", "label": "Diastolic", "widgetType": "NUMBER", "selector": "#odk-dia" }
+      ]
+    },
+    {
+      "pageIndex": 4,
+      "pageIdentifier": "card-4",
+      "advanceButtonSelector": "section[data-card='4'] .odk-next-btn",
+      "fields": [
+        { "fieldId": "tempF", "canonicalKey": "tempF", "label": "5. Temperature (°F)", "widgetType": "NUMBER", "selector": "#odk-temp" }
+      ]
+    },
+    {
+      "pageIndex": 5,
+      "pageIdentifier": "card-5",
+      "advanceButtonSelector": "section[data-card='5'] .odk-next-btn",
+      "fields": [
+        { "fieldId": "symptoms", "canonicalKey": "symptoms", "label": "6. Symptoms / लक्षण", "widgetType": "TEXTAREA", "selector": "#odk-symptoms", "transform": "joinComma" }
+      ]
+    },
+    {
+      "pageIndex": 6,
+      "pageIdentifier": "card-6",
+      "advanceButtonSelector": "section[data-card='6'] .odk-next-btn",
+      "fields": [
+        { "fieldId": "medicines", "canonicalKey": "medicines", "label": "7. Medicines Given / दवाई", "widgetType": "TEXTAREA", "selector": "#odk-meds", "transform": "joinComma" }
+      ]
+    },
+    {
+      "pageIndex": 7,
+      "pageIdentifier": "card-7",
+      "advanceButtonSelector": null,
+      "fields": [
+        { "fieldId": "visitDate", "canonicalKey": "visitDate", "label": "Visit Date / तिथि", "widgetType": "DATE", "selector": "#odk-date" }
+      ]
+    }
+  ]
+}

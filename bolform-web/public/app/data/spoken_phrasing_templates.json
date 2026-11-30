@@ -1,0 +1,204 @@
+{
+  "description": "Reusable placeholder-based spoken phrasing templates (Hinglish, Hindi, English) for ASHA/health worker voice-to-form extraction across all 12 form fields.",
+  "fields": {
+    "patientName": {
+      "label": "Patient Name / रोगी का नाम",
+      "dataType": "string",
+      "placeholder": "{name}",
+      "phrasingTemplates": [
+        "patient {name}",
+        "patient ka naam {name} hai",
+        "rogi ka naam {name}",
+        "naam hai {name}",
+        "patient name is {name}",
+        "mareez ka naam {name} hai",
+        "naam likho {name}",
+        "ye case {name} ka hai",
+        "patient's name is {name}",
+        "naam {name} hai",
+        "entry karni hai {name} ki",
+        "patient {name} ki entry hai"
+      ]
+    },
+    "age": {
+      "label": "Age (Years) / उम्र",
+      "dataType": "number",
+      "placeholder": "{age}",
+      "phrasingTemplates": [
+        "age hai {age}",
+        "age {age} years",
+        "umar {age} saal hai",
+        "umra hai {age}",
+        "age is {age}",
+        "{age} saal ki umar hai",
+        "{age} years old",
+        "umar likho {age}",
+        "bachche ki umar {age} saal hai",
+        "age {age}",
+        "in ki age {age} hai"
+      ]
+    },
+    "gender": {
+      "label": "Gender / लिंग",
+      "dataType": "enum (Male | Female | Other)",
+      "placeholder": "{gender}",
+      "phrasingTemplates": [
+        "{gender}",
+        "gender {gender} hai",
+        "gender is {gender}",
+        "ling {gender}",
+        "ling {gender} hai",
+        "{gender} hai",
+        "sex {gender}",
+        "gender likho {gender}"
+      ]
+    },
+    "bpSystolic": {
+      "label": "BP Systolic (mmHg)",
+      "dataType": "number",
+      "placeholder": "{systolic}",
+      "phrasingTemplates": [
+        "BP {systolic}/{diastolic}",
+        "BP {systolic} by {diastolic}",
+        "blood pressure {systolic}/{diastolic} hai",
+        "BP systolic {systolic}",
+        "upar wala BP {systolic} hai",
+        "systolic BP {systolic}",
+        "BP upar ka {systolic} hai",
+        "high BP hai {systolic} by {diastolic}",
+        "BP check kiya {systolic}/{diastolic} aaya",
+        "systolic reading {systolic}"
+      ]
+    },
+    "bpDiastolic": {
+      "label": "BP Diastolic (mmHg)",
+      "dataType": "number",
+      "placeholder": "{diastolic}",
+      "phrasingTemplates": [
+        "BP {systolic}/{diastolic}",
+        "BP {systolic} by {diastolic}",
+        "BP diastolic {diastolic}",
+        "neeche wala BP {diastolic} hai",
+        "diastolic BP {diastolic}",
+        "BP neeche ka {diastolic} hai",
+        "diastolic reading {diastolic}",
+        "blood pressure {systolic} upon {diastolic}"
+      ]
+    },
+    "temperature": {
+      "label": "Temperature (°F)",
+      "dataType": "number",
+      "placeholder": "{temp}",
+      "phrasingTemplates": [
+        "temperature {temp}",
+        "temp {temp}",
+        "bukhar {temp} degree hai",
+        "taapmaan {temp} fahrenheit",
+        "temperature hai {temp}",
+        "body temperature {temp}",
+        "temp {temp} degree hai",
+        "bukhar check kiya {temp} aaya",
+        "fever {temp}"
+      ]
+    },
+    "visitDate": {
+      "label": "Visit Date (ISO)",
+      "dataType": "date (YYYY-MM-DD)",
+      "placeholder": "{visit_date}",
+      "phrasingTemplates": [
+        "aaj ki date",
+        "visit date today",
+        "aaj visit kiya",
+        "visit date {visit_date}",
+        "tareekh {visit_date}",
+        "kal visit kiya tha",
+        "aaj ki tareekh daal do",
+        "date of visit {visit_date}",
+        "parso gaye the visit pe",
+        "visit date is {visit_date}"
+      ]
+    },
+    "symptoms": {
+      "label": "Symptoms / लक्षण (comma-separated)",
+      "dataType": "array<string>",
+      "placeholder": "{symptom_1}, {symptom_2}",
+      "phrasingTemplates": [
+        "{symptom_1}; {symptom_2} hai",
+        "symptoms {symptom_1} aur {symptom_2}",
+        "lakshan hain {symptom_1}, {symptom_2}",
+        "{symptom_1} aa rahe hain aur {symptom_2} lag rahi hai",
+        "patient ko {symptom_1}, {symptom_2} hai",
+        "symptoms are {symptom_1}, {symptom_2}",
+        "{symptom_1} aur {symptom_2} ki shikayat hai",
+        "lakshan likho: {symptom_1}, {symptom_2}",
+        "complaining of {symptom_1} and {symptom_2}"
+      ]
+    },
+    "medicines": {
+      "label": "Medicines / दवाई (comma-separated)",
+      "dataType": "array<string>",
+      "placeholder": "{medicine_1}, {medicine_2}",
+      "phrasingTemplates": [
+        "{medicine_1} diya",
+        "dawai di hai {medicine_1}",
+        "medicines: {medicine_1}, {medicine_2}",
+        "dawa likho {medicine_1}",
+        "{medicine_1} aur {medicine_2} di hai",
+        "goli di hai {medicine_1} aur {medicine_2}",
+        "prescribed {medicine_1}",
+        "dawai mein {medicine_1} aur {medicine_2} diya",
+        "{medicine_1} ki goli di hai",
+        "medicines given: {medicine_1}"
+      ]
+    },
+    "householdId": {
+      "label": "Household ID",
+      "dataType": "string",
+      "placeholder": "{household_id}",
+      "phrasingTemplates": [
+        "household ID {household_id}",
+        "ghar ka ID {household_id} hai",
+        "household number {household_id}",
+        "parivar ID {household_id}",
+        "family ID {household_id}",
+        "household ID hai {household_id}",
+        "ghar number ka ID {household_id}",
+        "parivar sankhya {household_id}",
+        "HH ID {household_id}"
+      ]
+    },
+    "address": {
+      "label": "Address / पता",
+      "dataType": "string",
+      "placeholder": "{address}",
+      "phrasingTemplates": [
+        "ghar ka pata hai {address}",
+        "address {address}",
+        "pata hai {address}",
+        "ghar ka address {address}",
+        "rehte hain {address} mein",
+        "address is {address}",
+        "pata likho {address}",
+        "{address} ke rehne wale hain",
+        "house address {address}"
+      ]
+    },
+    "followUpDate": {
+      "label": "Follow-up Date",
+      "dataType": "date (YYYY-MM-DD)",
+      "placeholder": "{followup_date}",
+      "phrasingTemplates": [
+        "follow up date {followup_date}",
+        "agli visit {followup_date} ko hai",
+        "agle hafte bulaya hai",
+        "{days} din baad phir dikhana hai",
+        "follow-up date {followup_date}",
+        "next visit date is {followup_date}",
+        "dobara jaanch ke liye {followup_date} ko aana hai",
+        "follow up after {days} days",
+        "agli tareekh {followup_date} daal do",
+        "{days} din baad follow up karna hai"
+      ]
+    }
+  }
+}

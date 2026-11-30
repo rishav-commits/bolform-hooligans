@@ -1,0 +1,39 @@
+{
+  "profileId": "pm-poshan-nutrition",
+  "formUrl": "/forms/pm-poshan/",
+  "formTitle": "PM-Poshan Nutrition (3-Step)",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "pageIdentifier": "beneficiary-info",
+      "advanceButtonSelector": "section[data-step='0'] .poshan-next-btn",
+      "fields": [
+        { "fieldId": "patientName", "canonicalKey": "patientName", "label": "Beneficiary Name / लाभार्थी का नाम", "widgetType": "TEXT", "selector": "#poshan-name", "required": true },
+        { "fieldId": "ageYears", "canonicalKey": "ageYears", "label": "Age (Years) / उम्र", "widgetType": "NUMBER", "selector": "#poshan-age" },
+        { "fieldId": "gender", "canonicalKey": "gender", "label": "Gender / लिंग", "widgetType": "DROPDOWN", "selector": "#poshan-gender", "options": ["Female", "Male", "Other"] },
+        { "fieldId": "householdId", "canonicalKey": "householdId", "label": "Household ID / परिवार आईडी", "widgetType": "TEXT", "selector": "#poshan-hh" }
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "pageIdentifier": "vitals-assessment",
+      "advanceButtonSelector": "section[data-step='1'] .poshan-next-btn",
+      "fields": [
+        { "fieldId": "bpSystolic", "canonicalKey": "bpSystolic", "label": "BP Systolic", "widgetType": "NUMBER", "selector": "#poshan-sys" },
+        { "fieldId": "bpDiastolic", "canonicalKey": "bpDiastolic", "label": "BP Diastolic", "widgetType": "NUMBER", "selector": "#poshan-dia" },
+        { "fieldId": "tempF", "canonicalKey": "tempF", "label": "Temp (°F)", "widgetType": "NUMBER", "selector": "#poshan-temp" },
+        { "fieldId": "symptoms", "canonicalKey": "symptoms", "label": "Observed Symptoms / लक्षण", "widgetType": "TEXTAREA", "selector": "#poshan-symptoms", "transform": "joinComma" }
+      ]
+    },
+    {
+      "pageIndex": 2,
+      "pageIdentifier": "services-submit",
+      "advanceButtonSelector": null,
+      "fields": [
+        { "fieldId": "medicines", "canonicalKey": "medicines", "label": "Supplements / Medicines / दवाई", "widgetType": "TEXTAREA", "selector": "#poshan-meds", "transform": "joinComma" },
+        { "fieldId": "visitDate", "canonicalKey": "visitDate", "label": "Visit Date / तिथि", "widgetType": "DATE", "selector": "#poshan-date" },
+        { "fieldId": "address", "canonicalKey": "address", "label": "Address / पता", "widgetType": "TEXT", "selector": "#poshan-addr" }
+      ]
+    }
+  ]
+}
